@@ -1,3 +1,5 @@
+% Identyfikacja dynamiczna pośrednia IV
+
 clc; clear; close all;
 
 load("IdentWsadowaDyn.mat");
@@ -52,10 +54,6 @@ plot(t_wer, y1_wer);
 legend('zmierzone', 'system czasu ciągłego', ...
     'predyktor', 'model symulowany');
 
-Nv = size(ZwerC, 1);
-Vp = (1/Nv)*sum((ZwerC(2:end, 2) - y_predC).^2);
-Vm = (1/Nv)*sum((y_wer - y1_wer).^2);
-
 Z = phi(ZestC(:, 1), y1_est);
 pN_D_C_IV = (Z'*PhiC_est) \ Z'*ZestC(2:end, 2);
 PhiC_wer_IV = phi(ZwerC(:, 1), y1_wer);
@@ -77,3 +75,10 @@ plot(t_wer(2:end), y_predC);
 plot(t_wer, y1_wer_IV_wer);
 legend('zmierzone', 'system czasu ciągłego', ...
     'predyktor', 'model symulowany');
+
+Nv = size(ZwerC, 1);
+Vp = (1/Nv)*sum((ZwerC(2:end, 2) - y_predC).^2);
+Vm = (1/Nv)*sum((y_wer - y1_wer_IV_wer).^2);
+
+fprintf('Vm = %.4f\n', Vm);
+fprintf('Vp = %.4f\n', Vp);

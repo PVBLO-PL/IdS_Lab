@@ -1,3 +1,5 @@
+% Identyfikacja statyczna LS
+
 clc; clear; close all;
 
 load("IdentWsadowaStat.mat");

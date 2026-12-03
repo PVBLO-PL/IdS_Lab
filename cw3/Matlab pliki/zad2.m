@@ -1,3 +1,5 @@
+% Identyfikacja dynamicza pośrednia LS
+
 clc; clear; close all;
 
 load("IdentWsadowaDyn.mat");
@@ -27,6 +29,7 @@ end
 
 PhiW_est = phi(ZestW(:, 1), ZestW(:, 2));
 pN_D_W = pinv(PhiW_est)*ZestW(2:end, 2);
+
 PhiW_wer = phi(ZwerW(:, 1), ZwerW(:, 2));
 y_predW = PhiW_wer*pN_D_W;
 % zestawiam z sygnalem yW zaczynajac od 2. probki zeby zasymulowac przesu-
@@ -63,3 +66,6 @@ PU95 = zeros(dp, 2);
 for i = 1:dp
     PU95(i, :) = pN_D_W(i) + 1.96*sqrt(Cov_pN_LS_W(i, i)/N_est)*[-1, 1];
 end
+
+fprintf('Vm = %.4f\n', Vm);
+fprintf('Vp = %.4f\n', Vp);
